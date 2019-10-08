@@ -15,4 +15,5 @@ learning how to install Angular 8 and project dependencies
 `ng new my-app --style=scss --routing`
 
 4-For more information about node, 
+
 https://github.com/nodesource/distributions/blob/master/README.md
