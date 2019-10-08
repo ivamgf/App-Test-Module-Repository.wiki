@@ -8,7 +8,7 @@ learning how to install Angular 8 and project dependencies
 
 2-To install sass type the following command in terminal,
 
-`npm install -g sass`
+`npm install -g sass --save`
 
 3-To create a project with Sass (Scss) and route module type the following command,
 
