@@ -3,6 +3,7 @@
 PrimeNG is available at npm, if you have an existing application run the following command to download it to your project.
 
 `npm install primeng --save`
+
 `npm install primeicons --save`
 
 ## Import
@@ -12,6 +13,7 @@ PrimeNG is available at npm, if you have an existing application run the followi
 UI components are configured as modules, once PrimeNG is downloaded and configured, modules and apis can be imported from 'primeng/*' shorthand in your application code. Documentation of each component states the import path.
 
 `import {AccordionModule} from 'primeng/accordion';`     //accordion and accordion tab
+
 `import {MenuItem} from 'primeng/api';`                 //api
 
 ## Dependencies
@@ -23,7 +25,9 @@ Majority of PrimeNG components (95%) are native and there are some exceptions ha
 The css dependencies are as follows, Prime Icons, theme of your choice and structural css of components.
 
 `<link rel="stylesheet" type="text/css" href="/node_modules/primeicons/primeicons.css" />`
+
 `<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/themes/nova-light/theme.css" />`
+
 `<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/primeng.min.css" />`
 
 ## Animations
@@ -35,6 +39,7 @@ Various components utilize angular animations to improve the user experience, st
 (app.module)
 
 `import {BrowserModule} from '@angular/platform-browser';`
+
 `import {BrowserAnimationsModule} from '@angular/platform-browser/animations';`
 
 `@NgModule({
@@ -74,5 +79,5 @@ Configure required styles at the styles section, example below uses the Nova Lig
 
 That is all, you may now import PrimeNG components, for a working example visit the PrimeNG CLI QuickStart sample at GitHub.
 
-
+More informations [Prime NG](https://www.primefaces.org/primeng/#/)
 
