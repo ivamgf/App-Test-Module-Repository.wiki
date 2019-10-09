@@ -10,11 +10,14 @@ For more information on copper configurations visit the following link,
 
 `// app.module.ts
 import {NgModule} from '@angular/core';
+
 import {BrowserModule} from '@angular/platform-browser';
+
 import {NgxPaginationModule} from 'ngx-pagination'; // <-- import the module
-import {MyComponent} from './my.component';
+
+import {MyComponent} from './my.component';`
  
-@NgModule({
+`@NgModule({
     imports: [BrowserModule, NgxPaginationModule], // <-- include it in your app module
     declarations: [MyComponent],
     bootstrap: [MyComponent]
