@@ -51,7 +51,7 @@ The PaginatePipe should be placed at the end of an NgFor expression. It accepts 
                                                       totalItems: total }">...</some-element>`
 
 **itemsPerPage [number]** - required The number of items to display on each page.
-**urrentPage [number]** - required The current (active) page number.
+**currentPage [number]** - required The current (active) page number.
 **id [string]** If you need to support more than one instance of pagination at a time, set the id and ensure it matches the id attribute of the PaginationControlsComponent / PaginationControlsDirective (see below).
 **totalItems [number]** The total number of items in the collection. Only useful when doing server-side paging, where the collection size is limited to a single page returned by the server API. For in-memory paging, this property should not be set, as it will be automatically set to the value of collection.length.
 
@@ -72,28 +72,30 @@ This a default component for displaying pagination controls. It is implemented o
                       screenReaderCurrentLabel="You're on page">
 </pagination-controls>`
 
-id [string] If you need to support more than one instance of pagination at a time, set the id and ensure it matches the id set in the PaginatePipe config.
-pageChange [event handler] The expression specified will be invoked whenever the page changes via a click on one of the pagination controls. The $event argument will be the number of the new page. This should be used to update the value of the currentPage variable which was passed to the PaginatePipe.
-maxSize [number] Defines the maximum number of page links to display. Default is 7.
-directionLinks [boolean] If set to false, the "previous" and "next" links will not be displayed. Default is true.
-autoHide [boolean] If set to true, the pagination controls will not be displayed when all items in the collection fit onto the first page. Default is false.
-responsive [boolean] If set to true, individual page links will not be displayed on small screens. Default is false.
-previousLabel [string] The label displayed on the "previous" link.
-nextLabel [string] The label displayed on the "next" link.
-screenReaderPaginationLabel [string] The word for "Pagination" used to label the controls for screen readers.
-screenReaderPageLabel [string] The word for "page" used in certain strings generated for screen readers, e.g. "Next page".
-screenReaderCurrentLabel [string] The phrase indicating the current page for screen readers, e.g. "You're on page ".
-PaginationControlsDirective
+**id [string]** If you need to support more than one instance of pagination at a time, set the id and ensure it matches the id set in the PaginatePipe config.
+**pageChange [event handler]** The expression specified will be invoked whenever the page changes via a click on one of the pagination controls. The $event argument will be the number of the new page. This should be used to update the value of the currentPage variable which was passed to the PaginatePipe.
+**maxSize [number]** Defines the maximum number of page links to display. Default is 7.
+**directionLinks [boolean]** If set to false, the "previous" and "next" links will not be displayed. Default is true.
+**autoHide [boolean]** If set to true, the pagination controls will not be displayed when all items in the collection fit onto the first page. Default is false.
+**responsive [boolean]** If set to true, individual page links will not be displayed on small screens. Default is false.
+**previousLabel [string]** The label displayed on the "previous" link.
+**nextLabel [string]** The label displayed on the "next" link.
+**screenReaderPaginationLabel [string]** The word for "Pagination" used to label the controls for screen readers.
+**screenReaderPageLabel [string]** The word for "page" used in certain strings generated for screen readers, e.g. "Next page".
+**screenReaderCurrentLabel [string]** The phrase indicating the current page for screen readers, e.g. "You're on page ".
+
+## PaginationControlsDirective
+
 The PaginationControlsDirective is used to build components for controlling your pagination instances. The directive selector is pagination-template, either as an element or an attribute. It exports an API named "paginationApi", which can then be used to build the controls component.
 
-It has the following inputs and outputs:
+### It has the following inputs and outputs:
 
 @Input() id: string;
 @Input() maxSize: number;
 @Output() pageChange: EventEmitter<number>;
 Here is an example of how it would be used to build a custom component:
 
-<pagination-template #p="paginationApi"
+`<pagination-template #p="paginationApi"
                      (pageChange)="pageChange.emit($event)">
  
         <div class="pagination-previous" [class.disabled]="p.isFirstPage()">
@@ -113,19 +115,20 @@ Here is an example of how it would be used to build a custom component:
             <a *ngIf="!p.isLastPage()" (click)="p.next()"> > </a>
         </div>
     
-</pagination-template>
+</pagination-template>`
+
 The key thing to note here is #p="paginationApi" - this provides a local variable, p (name it however you like), which can be used in the template to access the directive's API methods and properties, which are explained below:
 
-pages [{ label: string, value: any }[]] Array of page objects containing the page number and label.
-maxSize [number] Corresponds to the value of maxSize which is passed to the directive.
-getCurrent() [() => number] Returns the current page number.
-setCurrent(val) [(val: number) => void] Triggers the pageChange event with the page number passed as val.
-previous() [() => void] Sets current page to previous, triggering the pageChange event.
-next() [() => void] Sets current page to next, triggering the pageChange event.
-isFirstPage() [() => boolean] Returns true if the current page is the first page.
-isLastPage() [() => boolean] Returns true if the current page is the last page
-getLastPage() [() => number] Returns the page number of the last page.
-getTotalItems() [() => number] Returns the total number of items in the collection.
+**pages [{ label: string, value: any }[]]** Array of page objects containing the page number and label.
+**maxSize [number]** Corresponds to the value of maxSize which is passed to the directive.
+**getCurrent() [() => number]** Returns the current page number.
+**setCurrent(val) [(val: number) => void]** Triggers the pageChange event with the page number passed as val.
+**previous() [() => void]** Sets current page to previous, triggering the pageChange event.
+**next() [() => void]** Sets current page to next, triggering the pageChange event.
+**isFirstPage() [() => boolean]** Returns true if the current page is the first page.
+**isLastPage() [() => boolean]** Returns true if the current page is the last page
+**getLastPage() [() => number]** Returns the page number of the last page.
+**getTotalItems() [() => number]** Returns the total number of items in the collection.
 For a real-world implementation of a custom component, take a look at the source for the PaginationControlsComponent.
 
 ## Styling
@@ -139,10 +142,10 @@ To avoid specificity issues, just add your own custom class name to the element,
   .my-pagination /deep/ .ngx-pagination .current {
     background: red;
   }
-</style>`
+</style>
  
 // body
-<pagination-controls class="my-pagination"><pagination-controls>
+<pagination-controls class="my-pagination"><pagination-controls>`
 
 ## Server-Side Paging
 
