@@ -5,7 +5,6 @@
 ### Options:
       `--config string      Location of client config files (default
                            "/root/snap/docker/384/.docker")`
-
   `(-D, --debug              Enable debug mode
 
   -H, --host list          Daemon socket(s) to connect to
@@ -27,7 +26,6 @@
                            "/root/snap/docker/384/.docker/key.pem")
 
       --tlsverify          Use TLS and verify the remote
-
   -v, --version            Print version information and quit`
 
 ## Management Commands:
