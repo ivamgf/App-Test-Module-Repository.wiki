@@ -5,19 +5,29 @@
 ### Options:
       `--config string      Location of client config files (default
                            "/root/snap/docker/384/.docker")`
+
   `-D, --debug              Enable debug mode
+
   -H, --host list          Daemon socket(s) to connect to
+
   -l, --log-level string   Set the logging level
+
                            ("debug"|"info"|"warn"|"error"|"fatal")
                            (default "info")
+
       --tls                Use TLS; implied by --tlsverify
+
       --tlscacert string   Trust certs signed only by this CA (default
                            "/root/snap/docker/384/.docker/ca.pem")
+
       --tlscert string     Path to TLS certificate file (default
                            "/root/snap/docker/384/.docker/cert.pem")
+
       --tlskey string      Path to TLS key file (default
                            "/root/snap/docker/384/.docker/key.pem")
+
       --tlsverify          Use TLS and verify the remote
+
   -v, --version            Print version information and quit`
 
 ## Management Commands:
