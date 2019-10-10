@@ -10,9 +10,9 @@
 
   -H, --host list          Daemon socket(s) to connect to
 
-  -l, --log-level string   Set the logging level
+  -l, --log-level string   Set the logging level`
 
-                           ("debug"|"info"|"warn"|"error"|"fatal")
+                           `("debug"|"info"|"warn"|"error"|"fatal")
                            (default "info")
 
       --tls                Use TLS; implied by --tlsverify
