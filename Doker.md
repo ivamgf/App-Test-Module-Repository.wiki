@@ -4,8 +4,8 @@
 
 ### Options:
       `--config string      Location of client config files (default
-                           "/root/snap/docker/384/.docker")
-  -D, --debug              Enable debug mode
+                           "/root/snap/docker/384/.docker")`
+  `-D, --debug              Enable debug mode
   -H, --host list          Daemon socket(s) to connect to
   -l, --log-level string   Set the logging level
                            ("debug"|"info"|"warn"|"error"|"fatal")
